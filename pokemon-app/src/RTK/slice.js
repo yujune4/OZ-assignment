@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { fetchMutiplePokemonById } from "./thunk";
+import { fetchMultiplePokemonById } from "./thunk";
 
 export const pokemonSlice = createSlice({
    name: 'pokemon',
@@ -10,13 +10,13 @@ export const pokemonSlice = createSlice({
    reducers: {}, // 동기적 상태 변경
    extraReducers: (builder) => {
      builder
-       .addCase(fetchMutiplePokemonById.pending, (state) => {
+       .addCase(fetchMultiplePokemonById.pending, (state) => {
          state.loading = true;
        })
-     .addCase(fetchMutiplePokemonById.rejected, (state) => {
+     .addCase(fetchMultiplePokemonById.rejected, (state) => {
       state.loading = false
      })
-     .addCase(fetchMutiplePokemonById.fulfilled, (state, action) => {
+     .addCase(fetchMultiplePokemonById.fulfilled, (state, action) => {
        state.loading = false;
        state.data = action.payload
      })

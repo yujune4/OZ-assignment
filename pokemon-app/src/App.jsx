@@ -1,36 +1,58 @@
-import { lazy, Suspense, useEffect } from "react"
-import { useDispatch } from "react-redux"
-import { fetchMultiplePokemonById } from "./RTK/thunk"
-import { Route, Routes } from "react-router-dom"
-import Header from "./component/Header"
+import React, { Suspense } from "react"
+import { BrowserRouter, Routes, Route } from "react-router-dom"
 
-const Main = lazy(() => import("./pages/Main"))
-const Detail = lazy(() => import("./pages/Detail"))
-const Search = lazy(() => import("./pages/Search"))
-const Favorite = lazy(() => import("./pages/Favorite"))
+const Main = React.lazy(() => import("./pages/Main"))
+const Detail = React.lazy(() => import("./pages/Detail"))
+const Search = React.lazy(() => import("./pages/Search"))
+const Favorite = React.lazy(() => import("./pages/Favorite"))
 
-function App() {
-  const ditpatch = useDispatch()
-
-  useEffect(() => {
-    ditpatch(fetchMultiplePokemonById(151))
-  }, [])
-
+export default function App() {
   return (
-    <>
-      <Header />
-      <main className="bg-[gray] flex flex-wrap gap-[20px] justify-center items-start content-start pt-[20px] pb-[20px] min-h-screen">
-        <Suspense fallback={<div>로딩중...</div>}>
-          <Routes>
-            <Route path={"/"} element={<Main />} />
-            <Route path={"/detail/:pokemonId"} element={<Detail />} />
-            <Route path={"/search"} element={<Search />} />
-            <Route path={"/favorite"} element={<Favorite />} />
-          </Routes>
-        </Suspense>
-      </main>
-    </>
+    <BrowserRouter>
+      <h1
+        style={{
+          borderTop: "5px solid red",
+          backgroundColor: "black",
+          color: "white",
+          padding: "20px",
+        }}
+      >
+        포켓몬 도감
+      </h1>
+      <Routes>
+        <Route
+          path="/"
+          element={
+            <Suspense fallback={<div>로딩 중...</div>}>
+              <Main />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/detail/:pokemonId"
+          element={
+            <Suspense fallback={<div>로딩 중...</div>}>
+              <Detail />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/search"
+          element={
+            <Suspense fallback={<div>로딩 중...</div>}>
+              <Search />
+            </Suspense>
+          }
+        />
+        <Route
+          path="/favorite"
+          element={
+            <Suspense fallback={<div>로딩 중...</div>}>
+              <Favorite />
+            </Suspense>
+          }
+        />
+      </Routes>
+    </BrowserRouter>
   )
 }
-
-export default App
